@@ -231,10 +231,6 @@ app.post("/api/disconnect", async (_req, res) => {
 
 app.use(express.static(path.join(__dirname)));
 
-app.get("*", (req, res, next) => {
-  if (req.path.startsWith("/api/") || req.path.startsWith("/auth/")) return next();
-  res.sendFile(path.join(__dirname, "index.html"));
-});
 
 app.listen(PORT, () => {
   console.log("Fantasy Commissioner AI listening on port " + PORT);
